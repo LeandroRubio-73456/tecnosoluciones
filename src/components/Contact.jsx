@@ -2,6 +2,7 @@ import { MessageCircle, ScanLine } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { CONTACT, phoneDisplay, waLink } from "../config/contact.js";
 import ButtonLink from "./ButtonLink.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
 
 // Cuadrados translúcidos de la marca, en grande
 function BrandSquares() {
@@ -61,7 +62,7 @@ function Contact() {
       aria-labelledby="contacto-titulo"
       className="on-dark relative isolate overflow-hidden bg-primary text-white"
     >
-      <div className="site-container grid items-center gap-16 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24">
+      <ScrollReveal className="site-container grid items-center gap-16 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24">
         <div>
           <h2
             id="contacto-titulo"
@@ -104,7 +105,10 @@ function Contact() {
               title="Código QR para escribir por WhatsApp"
             />
             <figcaption className="flex flex-col items-center gap-1.5 text-center text-sm leading-snug font-medium">
-              <ScanLine className="size-5 text-primary" aria-hidden="true" />
+              <ScanLine
+                className="scan-icon size-5 text-primary"
+                aria-hidden="true"
+              />
               <span>
                 Escanea para escribirnos
                 <br />
@@ -113,7 +117,7 @@ function Contact() {
             </figcaption>
           </figure>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

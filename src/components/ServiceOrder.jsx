@@ -37,13 +37,15 @@ function ServiceOrder() {
       cur.includes(title) ? cur.filter((t) => t !== title) : [...cur, title],
     );
 
+  // Se respeta el orden de la lista, no el orden en que se marcaron
+  const services = serviceOrder
+    .map((s) => s.title)
+    .filter((t) => selected.includes(t));
+  const message = buildMessage({ services, device, details });
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Se respeta el orden de la lista, no el orden en que se marcaron
-    const services = serviceOrder
-      .map((s) => s.title)
-      .filter((t) => selected.includes(t));
-    const url = waLink(buildMessage({ services, device, details }));
+    const url = waLink(message);
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -67,7 +69,7 @@ function ServiceOrder() {
         />
         <span
           aria-hidden="true"
-          className={`${notch} right-0 bottom-0 translate-x-1/2`}
+          className={`${notch} right-1 bottom-0 translate-x-1/2 sm:right-0`}
         />
       </div>
 
@@ -100,7 +102,7 @@ function ServiceOrder() {
                 <Check
                   aria-hidden="true"
                   strokeWidth={4}
-                  className="pointer-events-none absolute inset-0 m-auto hidden size-4.5 peer-checked:block"
+                  className="check-pop pointer-events-none absolute inset-0 m-auto hidden size-4.5 peer-checked:block"
                 />
               </span>
               <span>
@@ -155,6 +157,11 @@ function ServiceOrder() {
           />
         </div>
 
+        <div className={`${row} py-6`}>
+          <p className="text-sm font-semibold">Vista previa del mensaje</p>
+          <pre className="order-preview">{message}</pre>
+        </div>
+
         <div className="flex flex-col-reverse items-stretch gap-6 px-6 py-7 sm:flex-row sm:flex-wrap-reverse sm:items-center sm:justify-between sm:px-10">
           <p
             aria-hidden="true"
@@ -170,7 +177,7 @@ function ServiceOrder() {
               className={`${buttonClasses("ink")} whitespace-nowrap`}
             >
               <MessageCircle className="size-5" aria-hidden="true" />
-              Enviar orden por WhatsApp
+              Abrir WhatsApp con la orden
             </button>
             <p
               aria-live="polite"

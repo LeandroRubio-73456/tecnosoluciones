@@ -13,4 +13,4 @@ const sizes = {
 };
 
 export const buttonClasses = (variant = "primary", size = "md") =>
-  `inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ${sizes[size]} ${variants[variant]}`;
+  `inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 hover:shadow-lg hover:shadow-secondary/15 active:shadow-none ${sizes[size]} ${variants[variant]}`;

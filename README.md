@@ -12,8 +12,21 @@ Landing page para un servicio técnico de computadoras en Quito. Facilita que un
 ## Qué hace
 
 - Orden de servicio interactiva que prepara un mensaje para WhatsApp.
-- Combos de equipos con opción de cotización.
+- Catálogo filtrable y con búsqueda; combos de equipos con opción de cotización.
+- Catálogo JSON versionado con combos, equipos y accesorios; no se inventan precios.
+- Fuente opcional desde Google Sheets publicado como CSV; imágenes por URL pública con `alt`, dimensiones, ajuste y fallback.
+- Animaciones sutiles con `prefers-reduced-motion`.
 - Código QR para abrir el contacto desde un teléfono.
+
+## Catálogo
+
+El respaldo está en `src/data/catalog.json`. Cada entrada incluye `id`, `kind`, `name`, `category`, `tagline`, `price`, `featured`, `icon`, `items`, `image`, `imageAlt`, `imageWidth`, `imageHeight`, `imageFit`, `imagePosition`; `kind` puede ser `combo` o `product`. `price: null` muestra **Precio a consultar**. No inventar precios, disponibilidad, condición, productos ni imágenes no confirmadas.
+
+**Sin Google Sheets:** edita `src/data/catalog.json`, haz commit y publica en `main`; Cloudflare Pages reconstruye el sitio.
+
+**Con Google Sheets:** publica una hoja como CSV y configura `VITE_CATALOG_CSV_URL` en Cloudflare Pages. Agrega, edita o elimina filas sin tocar código. Requiere redeploy una vez para configurar la URL. No hay login ni carga pública en la landing. La columna `image` debe contener una **URL HTTPS pública directa**; las imágenes incrustadas o dentro de celdas no se exportan. `price` vacío = **Precio a consultar**; `items` del combo se separa con `|`. `imageAlt`, `imageWidth`, `imageHeight`, `imageFit` (`cover`/`contain`) e `imagePosition` son opcionales; si la imagen falta/falla, se muestra un icono.
+
+Guía completa, permisos, fotos, caché, validación y ejemplos: [docs/catalogo-google-sheets.md](docs/catalogo-google-sheets.md). Plantilla CSV: [catalogo-plantilla.csv](public/catalogo-plantilla.csv). Si `VITE_CATALOG_CSV_URL` no existe o la hoja no responde, se usa el JSON de respaldo. No hay persistencia de catálogos temporales.
 
 ## Tecnologías
 

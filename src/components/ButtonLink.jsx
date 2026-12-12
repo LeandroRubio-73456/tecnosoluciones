@@ -15,7 +15,7 @@ function ButtonLink({
       href={href}
       target={target}
       rel={external ? "noopener noreferrer" : undefined}
-      className={`${buttonClasses(variant, size)} ${className}`}
+      className={`group ${buttonClasses(variant, size)} ${className}`}
     >
       {children}
       {external && (

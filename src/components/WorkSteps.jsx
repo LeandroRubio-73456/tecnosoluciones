@@ -7,10 +7,10 @@ function WorkSteps() {
         const last = i === workSteps.length - 1;
 
         return (
-          <li key={title} className="flex gap-6">
+          <li key={title} className="group flex gap-6">
             <div className="flex shrink-0 flex-col items-center">
               <span
-                className={`flex size-12 items-center justify-center font-display text-2xl font-extrabold ${
+                className={`flex size-12 items-center justify-center rounded-sm font-display text-2xl font-extrabold transition-transform duration-300 motion-safe:group-hover:scale-105 motion-safe:group-hover:-rotate-3 ${
                   last ? "bg-accent text-secondary" : "bg-secondary text-white"
                 }`}
               >

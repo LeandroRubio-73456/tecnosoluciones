@@ -1,0 +1,95 @@
+[
+  {
+    "id": "combo-oficina",
+    "kind": "combo",
+    "name": "Combo Oficina",
+    "category": "Oficina",
+    "tagline": "Para trabajar todos los días",
+    "price": null,
+    "featured": false,
+    "icon": "PcCase",
+    "items": [
+      { "label": "PC de escritorio", "icon": "PcCase" },
+      { "label": "Monitor", "icon": "Monitor" },
+      { "label": "Teclado y mouse", "icon": "Keyboard" },
+      { "label": "Regulador de voltaje", "icon": "PlugZap" }
+    ]
+  },
+  {
+    "id": "combo-portatil",
+    "kind": "combo",
+    "name": "Combo Portátil",
+    "category": "Portátil",
+    "tagline": "Para llevar a todos lados",
+    "price": null,
+    "featured": false,
+    "icon": "Laptop",
+    "items": [
+      { "label": "Laptop", "icon": "Laptop" },
+      { "label": "Mouse", "icon": "Mouse" },
+      { "label": "Accesorios a elección", "icon": "Plus" }
+    ]
+  },
+  {
+    "id": "combo-completo",
+    "kind": "combo",
+    "name": "Combo Completo",
+    "category": "Completo",
+    "tagline": "Para no dejar nada afuera",
+    "price": null,
+    "featured": true,
+    "icon": "PcCase",
+    "items": [
+      { "label": "PC de escritorio", "icon": "PcCase" },
+      { "label": "Monitor", "icon": "Monitor" },
+      { "label": "Teclado y mouse", "icon": "Keyboard" },
+      { "label": "Parlantes", "icon": "Speaker" },
+      { "label": "Cámara web", "icon": "Webcam" },
+      { "label": "Regulador de voltaje", "icon": "PlugZap" }
+    ]
+  },
+  {
+    "id": "laptop-hp-g10-intel-core-i5-13va-generacion",
+    "kind": "product",
+    "name": "Laptop Hp G10 Intel core I5 13va generación",
+    "category": "Laptop",
+    "tagline": "",
+    "price": null,
+    "featured": false,
+    "icon": "Laptop",
+    "items": []
+  },
+  {
+    "id": "disco-solido-2tb-kingston-snv2s-2000g-nv2-m-2-2280-pcie-4-0-nvme-3500mb-snv2s-2000gb",
+    "kind": "product",
+    "name": "Disco Solido 2tb Kingston Snv2s-2000g Nv2 M.2 2280 Pcie 4.0 Nvme 3500mb – Snv2s/2000gb",
+    "category": "Almacenamiento",
+    "tagline": "",
+    "price": null,
+    "featured": false,
+    "icon": "HardDrive",
+    "items": []
+  },
+  {
+    "id": "ssd-kingston-960gb-a400-sata-3-2-5inc",
+    "kind": "product",
+    "name": "SSD KINGSTON 960GB A400 SATA 3 2.5INC",
+    "category": "Almacenamiento",
+    "tagline": "",
+    "price": null,
+    "featured": false,
+    "icon": "HardDrive",
+    "items": []
+  },
+  {
+    "id": "laptop-hp-240-g9-intel-celeron-n4500",
+    "kind": "product",
+    "name": "Laptop Hp 240 G9 intel celeron n4500",
+    "category": "Laptop",
+    "tagline": "",
+    "price": null,
+    "featured": false,
+    "icon": "Laptop",
+    "items": []
+  }
+]
